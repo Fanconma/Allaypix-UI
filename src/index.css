@@ -1,0 +1,217 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --craft-accent: #2563eb;
+    --craft-accent-hover: #1d4ed8;
+    --craft-accent-depth: #172e7a;
+    --craft-emerald: #22c55e;
+    --craft-emerald-depth: #15803d;
+    --craft-amber: #fbbf24;
+    --craft-amber-depth: #b45309;
+    --craft-radius: 0.625rem;
+    --craft-bevel: 4px;
+    --font-display: 'Plus Jakarta Sans', system-ui, sans-serif;
+    --font-sans: 'DM Sans', system-ui, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    transition: background-color 180ms cubic-bezier(0.16, 1, 0.3, 1), color 180ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+
+  code, pre, .font-mono {
+    font-family: var(--font-mono);
+  }
+
+  :where(button, a, summary, [tabindex]):focus-visible {
+    outline: 2px solid var(--craft-accent);
+    outline-offset: 2px;
+  }
+}
+
+/* Subtle BedrockBuddy-inspired checkerboard preview canvas */
+.craft-checkerboard {
+  background-color: #f4f7fb;
+  background-image:
+    linear-gradient(45deg, #e7edf6 25%, transparent 25%),
+    linear-gradient(-45deg, #e7edf6 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, #e7edf6 75%),
+    linear-gradient(-45deg, transparent 75%, #e7edf6 75%);
+  background-size: 20px 20px;
+  background-position: 0 0, 0 10px, 10px -10px, -10px 0;
+}
+
+.dark .craft-checkerboard,
+.craft-checkerboard-dark {
+  background-color: #0b1222;
+  background-image:
+    linear-gradient(45deg, #131d33 25%, transparent 25%),
+    linear-gradient(-45deg, #131d33 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, #131d33 75%),
+    linear-gradient(-45deg, transparent 75%, #131d33 75%);
+  background-size: 20px 20px;
+  background-position: 0 0, 0 10px, 10px -10px, -10px 0;
+}
+
+/* Subtle 16px architectural pixel grid for hero/feature banners */
+.craft-pixel-grid {
+  background-image:
+    linear-gradient(to right, rgba(15, 23, 42, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(15, 23, 42, 0.05) 1px, transparent 1px);
+  background-size: 16px 16px;
+}
+
+.dark .craft-pixel-grid {
+  background-image:
+    linear-gradient(to right, rgba(248, 250, 252, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(248, 250, 252, 0.06) 1px, transparent 1px);
+  background-size: 16px 16px;
+}
+
+/* Apple-inspired Liquid Glass + subtle Minecraft specular bevel */
+.allay-glass {
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.82) 0%,
+    rgba(248, 250, 252, 0.66) 100%
+  );
+  backdrop-filter: blur(18px) saturate(165%);
+  -webkit-backdrop-filter: blur(18px) saturate(165%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    inset 0 -1px 0 rgba(148, 163, 184, 0.16),
+    0 2px 0 rgba(15, 23, 42, 0.05),
+    0 12px 28px -12px rgba(15, 23, 42, 0.12);
+}
+
+.dark .allay-glass {
+  background: linear-gradient(
+    145deg,
+    rgba(15, 23, 42, 0.78) 0%,
+    rgba(15, 23, 42, 0.58) 100%
+  );
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.45),
+    0 2px 0 rgba(2, 6, 23, 0.65),
+    0 14px 32px -12px rgba(2, 6, 23, 0.55);
+}
+
+/* Tactile voxel bevel buttons with deeper bottom ledge and crisp physical depression */
+.craft-btn-tactile {
+  position: relative;
+  overflow: hidden;
+  box-shadow:
+    inset 0 -1px 0 rgba(0, 0, 0, 0.14),
+    0 var(--craft-bevel) 0 var(--btn-depth, #172e7a),
+    0 calc(var(--craft-bevel) + 5px) 12px -4px rgba(15, 23, 42, 0.28);
+  transition:
+    transform 120ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 120ms cubic-bezier(0.16, 1, 0.3, 1),
+    filter 140ms ease;
+}
+
+.craft-btn-tactile:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow:
+    inset 0 -1px 0 rgba(0, 0, 0, 0.12),
+    0 calc(var(--craft-bevel) + 1px) 0 var(--btn-depth, #172e7a),
+    0 calc(var(--craft-bevel) + 7px) 16px -4px rgba(15, 23, 42, 0.32);
+}
+
+.craft-btn-tactile:active:not(:disabled) {
+  transform: translateY(var(--craft-bevel));
+  box-shadow:
+    inset 0 2px 3px rgba(0, 0, 0, 0.18),
+    0 0 0 var(--btn-depth, #172e7a),
+    0 1px 3px rgba(15, 23, 42, 0.18);
+}
+
+/* Crisp 2px voxel lip helper for Liquid Glass tiles & cards */
+.craft-notch-frame {
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.65),
+    0 3px 0 rgba(217, 119, 6, 0.25),
+    0 14px 30px -14px rgba(217, 119, 6, 0.32);
+}
+
+.dark .craft-notch-frame {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.16),
+    0 3px 0 rgba(0, 0, 0, 0.5),
+    0 14px 30px -14px rgba(0, 0, 0, 0.55);
+}
+
+/* Crisp Minecraft-inspired skeleton shimmer */
+@keyframes craft-shimmer {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+.craft-shimmer-bar {
+  position: relative;
+  overflow: hidden;
+}
+
+.craft-shimmer-bar::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.52), transparent);
+  animation: craft-shimmer 1.5s infinite;
+}
+
+.dark .craft-shimmer-bar::after {
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.09), transparent);
+}
+
+/* Clean draggable scrollbar for sidebar navigation */
+.craft-scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(148, 163, 184, 0.55) transparent;
+}
+
+.craft-scrollbar::-webkit-scrollbar {
+  width: 6px;
+}
+
+.craft-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.craft-scrollbar::-webkit-scrollbar-thumb {
+  background-color: rgba(148, 163, 184, 0.5);
+  border-radius: 9999px;
+}
+
+.craft-scrollbar::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(100, 116, 139, 0.78);
+}
+
+.dark .craft-scrollbar {
+  scrollbar-color: rgba(148, 163, 184, 0.35) transparent;
+}
+
+.dark .craft-scrollbar::-webkit-scrollbar-thumb {
+  background-color: rgba(148, 163, 184, 0.32);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .craft-btn-tactile,
+  .craft-shimmer-bar::after,
+  * {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}

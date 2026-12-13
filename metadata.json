@@ -1,0 +1,8 @@
+{
+  "name": "CraftUI — Next.js Component Library",
+  "description": "A modern Next.js UI component library blending clean architectural interfaces with subtle voxel-inspired tactile craft.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
